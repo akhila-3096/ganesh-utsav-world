@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GANESH UTSAV WORLD — Interactive Festival Gaming Platform</title>
+<meta name="description" content="Celebrate Ganesh Chaturthi through fun and games: make a clay idol, cook modaks, decorate the mandap, arrange the pooja thali, hunt treasure with Mushak, and do an eco-friendly visarjan." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<header class="topnav">
+  <button class="brand" data-nav="home" type="button">🪔 GANESH UTSAV <span>WORLD</span></button>
+  <nav class="navlinks">
+    <button data-nav="home" type="button">🏠 Home</button>
+    <button data-nav="village" type="button">🎪 Festival Village</button>
+    <button data-nav="leaderboard" type="button">🏆 Leaderboard</button>
+    <button data-nav="profile" type="button">👤 Profile</button>
+    <button data-nav="admin" type="button" id="adminNav" class="hidden">🛠️ Admin</button>
+  </nav>
+  <div class="navright">
+    <span id="wallet" class="wallet hidden">🪙 <b id="coinCount">0</b> · ⭐ <b id="starCount">0</b></span>
+    <button id="musicBtn" class="icon-btn" type="button" title="Music on/off">🔊</button>
+    <button id="authBtn" class="btn btn-gold" type="button">Login</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="garland" aria-hidden="true">🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼</div>
+      <p class="hero-kicker">🙏 Ganpati Bappa Morya 🙏</p>
+      <h1>GANESH UTSAV<br /><span>WORLD</span></h1>
+      <p class="hero-sub">Celebrate the Festival Through Fun and Games!</p>
+      <canvas id="heroCanvas" width="420" height="340" aria-label="Lord Ganesh illustration"></canvas>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-big" id="startCelebration" type="button">🎉 Start Your Celebration</button>
+        <button class="btn btn-outline btn-big" data-nav="village" type="button">🎮 Explore Games</button>
+      </div>
+      <div class="hero-diyas" aria-hidden="true"><span>🪔</span><span>🪔</span><span>🪔</span><span>🪔</span><span>🪔</span></div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card"><div class="feature-icon">🏺</div><h3>6 Festival Games</h3><p>Idol making, modak cooking, mandap decoration, pooja thali, Mushak treasure hunt and eco visarjan.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏅</div><h3>Rewards &amp; Badges</h3><p>Earn coins, stars and festival badges for every challenge you complete.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏆</div><h3>Leaderboard</h3><p>Compete with other devotees and climb to the top of the Utsav leaderboard.</p></div>
+      <div class="feature-card"><div class="feature-icon">♻️</div><h3>Eco-Friendly</h3><p>Learn clay idols, natural colours and clean visarjan through play.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ AUTH ============ -->
+  <section id="view-auth" class="view hidden">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab selected" type="button">Login</button>
+        <button id="tabRegister" class="auth-tab" type="button">Register</button>
+      </div>
+      <form id="loginForm">
+        <h2>Welcome back, devotee! 🙏</h2>
+        <label>Email<input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" /></label>
+        <label>Password<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Your password" /></label>
+        <p class="form-error hidden" id="loginError"></p>
+        <button class="btn btn-primary btn-block" type="submit">Login &amp; Play</button>
+        <p class="tiny">Demo admin: admin@ganeshutsav.world / admin123</p>
+      </form>
+      <form id="registerForm" class="hidden">
+        <h2>Join the Utsav! 🎉</h2>
+        <label>Player name<input type="text" id="regName" required maxlength="30" autocomplete="name" placeholder="Your name" /></label>
+        <label>Email<input type="email" id="regEmail" required autocomplete="email" placeholder="you@example.com" /></label>
+        <label>Password<input type="password" id="regPassword" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" /></label>
+        <p class="form-error hidden" id="regError"></p>
+        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+      <button class="btn btn-ghost btn-block" id="guestBtn" type="button">Continue as Guest</button>
+    </div>
+  </section>
+
+  <!-- ============ VILLAGE / DASHBOARD ============ -->
+  <section id="view-village" class="view hidden">
+    <div class="village-head">
+      <h2>🎪 Virtual Festival Village</h2>
+      <p id="villageGreeting">Welcome! Choose a gaming zone to begin your celebration.</p>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Festival progress</span><span id="progressText">0 / 6 games</span></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+    </div>
+    <div id="zoneGrid" class="zone-grid"></div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="view-game" class="view hidden">
+    <div class="game-shell">
+      <div class="game-head">
+        <button class="btn btn-ghost" id="exitGame" type="button">← Village</button>
+        <h2 id="gameTitle">Game</h2>
+        <div class="game-head-right">
+          <span class="game-score">Score <b id="gameScore">0</b></span>
+          <span class="game-timer hidden" id="gameTimer">⏱ 60</span>
+          <button class="btn btn-ghost" id="pauseGame" type="button">⏸ Pause</button>
+          <button class="btn btn-ghost" id="restartGame" type="button">↻ Restart</button>
+        </div>
+      </div>
+      <div id="gameInstructions" class="game-instructions"></div>
+      <div id="gameArea" class="game-area"></div>
+      <div id="gameResult" class="game-result hidden"></div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section id="view-leaderboard" class="view hidden">
+    <h2 class="page-title">🏆 Utsav Leaderboard</h2>
+    <div class="auth-tabs lb-tabs">
+      <button id="lbOverall" class="auth-tab selected" type="button">Overall</button>
+      <button id="lbDaily" class="auth-tab" type="button">Today</button>
+    </div>
+    <div class="table-card">
+      <table class="lb-table">
+        <thead><tr><th>Rank</th><th>Player</th><th>Points</th><th>Badges</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="view-profile" class="view hidden">
+    <h2 class="page-title">👤 Player Profile</h2>
+    <div id="profileContent"></div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="view-admin" class="view hidden">
+    <h2 class="page-title">🛠️ Admin Dashboard</h2>
+    <div id="adminContent"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="garland" aria-hidden="true">🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼🌺🌼</div>
+  <p>GANESH UTSAV WORLD · Built for the Festival-Based Game Development Challenge · Ganpati Bappa Morya! 🙏</p>
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+<div id="loading" class="loading hidden"><div class="spinner">🪔</div><p>Loading the festival…</p></div>
+
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
