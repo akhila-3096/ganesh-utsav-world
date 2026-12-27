@@ -10,8 +10,8 @@ Built for the **Festival-Based Game Development Challenge** (Round 2).
 
 ## 🎮 Play online
 
-> Add the deployed link here after publishing (e.g. GitHub Pages):
-> `https://<username>.github.io/ganesh-utsav-world/`
+> **Play now:** https://akhila-3096.github.io/ganesh-utsav-world/
+
 
 The frontend is fully standalone (progress saved in the browser), so it can
 be hosted on any static host. An optional Flask + MySQL backend is included
