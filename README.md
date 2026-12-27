@@ -108,7 +108,7 @@ finished-game scores sync to MySQL. API endpoints: `/api/register`,
 
 ## 📸 Screenshots
 
-_Add gameplay screenshots or a short screen recording here._
+**Home**![Home](screenshots/home.png)**Virtual Festival Village**![Virtual Festival Village](screenshots/village.png)**Mushak Treasure Hunt**![Mushak Treasure Hunt](screenshots/game.png)
 
 ## 🙏 Credits
 
